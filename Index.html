@@ -367,64 +367,63 @@ Book direct, save vs. OTA prices, and support a family-owned
 				}
 			})();
 		</script> <!-- Coco: WhatsApp badge -->
-<style>
-#coco{position:fixed;right:20px;bottom:20px;z-index:40;width:min(392px,calc(100vw - 40px));font-family:inherit}
-#coco [hidden]{display:none!important}
-#coco .coco-card{background:#fff;border:1px solid #d8d9de;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.22);margin:0 0 14px 48px}
-#coco .coco-head{position:relative;display:flex;align-items:center;gap:12px;background:#2d333f;color:#fff;padding:12px 16px}
-#coco .coco-photo{position:relative;flex:none;width:56px;height:56px}
-#coco .coco-face{display:block;width:100%;height:100%;border-radius:50%;background:#fff url("images/mawamba.png") 48% 12%/175% no-repeat}
-#coco .coco-wa{position:absolute;right:-4px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#25d366;border:2px solid #fff;display:grid;place-items:center}
-#coco .coco-wa svg{width:12px;height:12px;fill:#fff}
-#coco .coco-name{font-size:20px;font-weight:700;line-height:1.2}
-#coco .coco-close{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:2px 4px}
-#coco .coco-msg{margin:0;padding:14px 16px;color:#1f242d;font-size:17px;line-height:1.4}
-#coco .coco-row{display:flex;align-items:center;gap:12px}
-#coco .coco-toggle{position:relative;flex:none;width:64px;height:64px;border-radius:50%;border:0;background:#000;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-#coco .coco-toggle svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-#coco .coco-form{flex:1;min-width:0;display:flex;background:#fff;border:1px solid #d8d9de;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-#coco .coco-form input{flex:1;min-width:0;border:0;background:transparent;border-radius:999px;padding:18px 24px;font-size:17px;color:#1f242d}
-</style>
-<div id="coco">
-  <div class="coco-card" role="dialog" aria-label="Coco, Mawamba Lodge virtual assistant">
-    <div class="coco-head">
-      <span class="coco-photo">
-        <span class="coco-face" role="img" aria-label="Coco"></span>
-        <span class="coco-wa" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.967-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.58-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.371s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347ZM12.057 0C5.495 0 .163 5.331.16 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.69 1.448h.005c6.561 0 11.893-5.332 11.896-11.893A11.82 11.82 0 0 0 20.486 3.49 11.82 11.82 0 0 0 12.057 0Z"/></svg></span>
-      </span>
-      <span class="coco-name">Coco</span>
-      <button type="button" class="coco-close" aria-label="Close">&times;</button>
-    </div>
-    <p class="coco-msg">I'm Mawamba Lodge's virtual assistant. Ask me anything!</p>
-  </div>
-  <div class="coco-row">
-    <button type="button" class="coco-toggle" aria-label="Open or close the chat" aria-expanded="true">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h18v13H11l-5 4v-4H4z"/><path d="M22 12h6v12h-2v4l-5-4h-9v-5"/><path d="M9 12.5h.01M13 12.5h.01M17 12.5h.01" stroke-width="2.6"/></svg>
-    </button>
-    <form class="coco-form">
-      <input type="text" placeholder="Ask anything..." aria-label="Type your WhatsApp message" autocomplete="off">
-    </form>
-  </div>
-</div>
+<div id="coco"></div>
 <script>
-(() => {
-  const root = document.getElementById("coco");
-  const card = root.querySelector(".coco-card");
-  const toggle = root.querySelector(".coco-toggle");
-  const input = root.querySelector("input");
-  const setOpen = (open) => {
-    card.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-  };
-  toggle.addEventListener("click", () => setOpen(card.hidden));
-  root.querySelector(".coco-close").addEventListener("click", () => setOpen(false));
-  root.querySelector("form").addEventListener("submit", (e) => {
+(function () {
+  // WhatsApp number: country code + number, digits only.
+  var NUMERO = "50689789844";
+
+  var ICONO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89a9.82 9.82 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45c6.55 0 11.89-5.33 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42"/></svg>';
+  var FOTO = '<span class="foto" role="img" aria-label="Coco"></span>';
+
+  var root = document.getElementById("coco").attachShadow({ mode: "open" });
+  root.innerHTML =
+    '<style>' +
+    '*{box-sizing:border-box;margin:0;padding:0}' +
+    '.w{position:fixed;right:20px;bottom:20px;z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;gap:14px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:left;letter-spacing:normal}' +
+    '.card{width:320px;max-width:calc(100vw - 40px);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25)}' +
+    '.head{background:#2d333f;color:#fff;display:flex;align-items:center;gap:12px;padding:12px 14px}' +
+    '.name{font-size:17px;font-weight:700}.role{font-size:12px;color:#c9ced8}' +
+    '.x{margin-left:auto;align-self:flex-start;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer}' +
+    '.msg{padding:14px 16px;color:#1f2430}' +
+    '.row{display:flex;align-items:center;gap:12px}' +
+    'form{display:flex;align-items:center;width:250px;max-width:calc(100vw - 118px);background:#fff;border-radius:30px;padding:6px 6px 6px 18px;box-shadow:0 6px 22px rgba(0,0,0,.22)}' +
+    'input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:#1f2430}' +
+    '.send{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#25d366;color:#fff;font-size:17px;cursor:pointer}' +
+    '.fab{position:relative;width:66px;height:66px;flex:none;border:0;background:none;cursor:pointer}' +
+    '.foto{display:block;position:relative;overflow:hidden;border-radius:50%;background:#ddd;flex:none}' +
+    '.foto{background:#fff url("images/mawamba.png") 48% 12%/175% no-repeat}' +
+    '.head .foto{width:48px;height:48px}' +
+    '.fab .foto{width:66px;height:66px;border:3px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.3)}' +
+    '.badge{position:absolute;right:-3px;bottom:-3px;width:27px;height:27px;border-radius:50%;background:#25d366;border:2px solid #fff;display:flex;align-items:center;justify-content:center}' +
+    '.badge svg{width:15px;height:15px}' +
+    '[hidden]{display:none!important}' +
+    '</style>' +
+    '<div class="w">' +
+      '<div class="card panel" role="dialog" aria-label="Chat with Coco">' +
+        '<div class="head">' + FOTO +
+          '<div><div class="name">Coco</div><div class="role">Virtual assistant · Mawamba Lodge</div></div>' +
+          '<button class="x" type="button" aria-label="Close">×</button></div>' +
+        '<div class="msg">Hi! I\'m Coco, Mawamba Lodge\'s virtual assistant. How can I help you today?</div>' +
+      '</div>' +
+      '<div class="row">' +
+        '<form class="panel"><input type="text" placeholder="Type your question..." aria-label="Type your question">' +
+          '<button class="send" type="submit" aria-label="Send via WhatsApp">➤</button></form>' +
+        '<button class="fab" type="button" aria-label="Open or close WhatsApp chat">' + FOTO + '<span class="badge">' + ICONO + '</span></button>' +
+      '</div>' +
+    '</div>';
+
+  var paneles = root.querySelectorAll(".panel");
+  function mostrar(si) { paneles.forEach(function (p) { p.hidden = !si; }); }
+  root.querySelector(".x").onclick = function () { mostrar(false); };
+  root.querySelector(".fab").onclick = function () { mostrar(paneles[0].hidden); };
+  root.querySelector("form").onsubmit = function (e) {
     e.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
-    window.open("https://wa.me/50689789844?text=" + encodeURIComponent(text), "_blank", "noopener");
-    input.value = "";
-  });
+    var texto = root.querySelector("input").value.trim() || "Hello, I have a question about Mawamba Lodge.";
+    window.open("https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+  };
+  // Start closed on small screens so the page is not covered.
+  if (window.innerWidth < 600) mostrar(false);
 })();
 </script>
 </body> </html>
